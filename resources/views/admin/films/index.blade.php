@@ -30,7 +30,7 @@
     </form>
     <section class="panel table-wrap">
         <table>
-            <thead><tr><th>Фильм</th><th>Страна</th><th>Год</th><th>Длительность</th><th>Возраст</th><th>Жанры</th><th>Действия</th></tr></thead>
+            <thead><tr><th>Фильм</th><th>Страна</th><th>Год</th><th>Длительность</th><th>Возраст</th><th>Жанры</th><th>Отзывы и оценки</th><th>Действия</th></tr></thead>
             <tbody>
             @forelse ($films as $film)
                 <tr>
@@ -47,6 +47,10 @@
                         @endforelse
                     </td>
                     <td class="actions">
+                        <a class="button secondary small" href="{{ route('admin.films.reviews.index', $film) }}">Отзывы</a>
+                        <a class="button secondary small" href="{{ route('admin.films.ratings.index', $film) }}">Оценки</a>
+                    </td>
+                    <td class="actions">
                         <a class="button secondary small" href="{{ route('admin.films.categories.index', $film) }}">Жанры</a>
                         <a class="button secondary small" href="{{ route('admin.films.edit', $film) }}">Изменить</a>
                         <form method="POST" action="{{ route('admin.films.destroy', $film) }}" onsubmit="return confirm('Удалить фильм?')">
@@ -56,7 +60,7 @@
                     </td>
                 </tr>
             @empty
-                <tr><td colspan="7" class="empty">Фильмов по заданным условиям не найдено.</td></tr>
+                <tr><td colspan="8" class="empty">Фильмов по заданным условиям не найдено.</td></tr>
             @endforelse
             </tbody>
         </table>

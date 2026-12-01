@@ -63,6 +63,9 @@
             <a class="nav-link" href="{{ route('admin.countries.index') }}">Страны</a>
             <a class="nav-link" href="{{ route('admin.categories.index') }}">Жанры</a>
             <a class="nav-link" href="{{ route('admin.films.index') }}">Фильмы</a>
+            <a class="nav-link" href="{{ route('admin.users.index') }}">Пользователи</a>
+            <a class="nav-link" href="{{ route('admin.reviews.index') }}">Отзывы</a>
+            <a class="nav-link" href="{{ route('admin.ratings.index') }}">Оценки</a>
         </aside>
         <section class="main">
             <header>
