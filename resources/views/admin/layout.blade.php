@@ -31,7 +31,7 @@
         .button.secondary { color:#33425c; border:1px solid #d7deea; background:#fff; }
         .button.danger { background:#c43c49; }
         .button.small { min-height:32px; padding:6px 9px; font-size:13px; }
-        .panel.table-wrap { max-width:none; padding:0; overflow:hidden; }
+        .panel.table-wrap { max-width:none; padding:0; overflow-x:auto; }
         table { width:100%; border-collapse:collapse; background:#fff; }
         th, td { padding:13px 16px; border-bottom:1px solid #edf0f5; text-align:left; vertical-align:middle; }
         th { color:#64718a; background:#fafbfd; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; }
@@ -62,6 +62,7 @@
             <a class="nav-link" href="{{ route('admin.dashboard') }}">Обзор</a>
             <a class="nav-link" href="{{ route('admin.countries.index') }}">Страны</a>
             <a class="nav-link" href="{{ route('admin.categories.index') }}">Жанры</a>
+            <a class="nav-link" href="{{ route('admin.films.index') }}">Фильмы</a>
         </aside>
         <section class="main">
             <header>
