@@ -19,7 +19,7 @@ Route::middleware('auth:admin')->name('admin.')->group(function () {
 
     Route::resource('countries', CountryController::class)->except(['show']);
     Route::resource('categories', CategoryController::class)->except(['show']);
-    Route::resource('films', FilmController::class)->except(['show']);
+    Route::resource('films', FilmController::class);
     Route::resource('films.categories', CategoryFilmController::class)
         ->only(['index', 'create', 'store', 'destroy'])
         ->parameters(['categories' => 'category']);

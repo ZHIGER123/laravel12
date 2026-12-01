@@ -4,6 +4,9 @@ use App\Models\Admin;
 use App\Models\Category;
 use App\Models\Country;
 use App\Models\Film;
+use App\Models\Rating;
+use App\Models\Review;
+use App\Models\User;
 
 beforeEach(function () {
     $this->actingAs(Admin::factory()->create(), 'admin');
@@ -80,4 +83,33 @@ it('retains active filters when navigating film pagination', function () {
         ->assertSee('country_id='.$country->id, false)
         ->assertSee('category_id='.$genre->id, false);
     $this->assertSame(15, $response->viewData('films')->count());
+});
+
+it('opens a film detail page with its genres, reviews and ratings', function () {
+    $country = Country::factory()->create(['name' => 'Кыргызстан']);
+    $category = Category::factory()->create(['name' => 'Драма']);
+    $film = Film::create(adminFilmData($country, 'Фильм с подробной карточкой'));
+    $film->categories()->attach($category);
+    $user = User::factory()->create(['fio' => 'Тестовый зритель']);
+    Review::create([
+        'film_id' => $film->id,
+        'user_id' => $user->id,
+        'message' => 'Отличный тестовый отзыв!',
+        'is_approved' => true,
+    ]);
+    Rating::create(['film_id' => $film->id, 'user_id' => $user->id, 'ball' => 5]);
+
+    $this->get(route('admin.films.index'))
+        ->assertOk()
+        ->assertSee(route('admin.films.show', $film), false);
+
+    $this->get(route('admin.films.show', $film))
+        ->assertOk()
+        ->assertSee('Фильм с подробной карточкой')
+        ->assertSee('Кыргызстан')
+        ->assertSee('Драма')
+        ->assertSee('Тестовый зритель')
+        ->assertSee('Отличный тестовый отзыв!')
+        ->assertSee('5 / 5')
+        ->assertSee('Средняя оценка');
 });

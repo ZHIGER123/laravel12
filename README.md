@@ -27,6 +27,8 @@ Open `http://127.0.0.1:8000/admin/login`.
 
 The development seeder creates `admin@example.com` with password `change-me-now`; set `ADMIN_EMAIL`, `ADMIN_NAME`, and `ADMIN_PASSWORD` in `.env` before seeding to customize these values. Change the example password before exposing the application to a network. Do not commit `.env`.
 
+The admin film list links each title to a detail page with the film's poster and links, country, genres, review history, and ratings. `php artisan migrate --seed` also inserts six demo films, three demo users, and sample reviews and ratings. Demo user accounts use `demo.ivan@example.test`, `demo.aizhan@example.test`, and `demo.alex@example.test`; each has the development-only password `demo12345`. These are sample accounts, not production credentials.
+
 ## Schema covered
 
 The migrations match the supplied PDF: `genders`, `countries`, hierarchical soft-deletable `categories`, `users`, soft-deletable `films`, `category_films`, soft-deletable `reviews`, `ratings`, and `admins`. The relationships include users-to-gender, films-to-country, categories-to-parent/children, films-to-categories, and reviews/ratings-to-user-and-film. Only `categories`, `users`, `films`, and `reviews` use `SoftDeletes`, as specified.

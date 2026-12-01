@@ -51,7 +51,26 @@
         .filters { display:flex; flex-wrap:wrap; align-items:end; gap:12px; margin-bottom:18px; }
         .filters label { display:grid; gap:5px; color:#536179; font-size:13px; }
         .filters input, .filters select { min-height:38px; padding:8px 10px; border:1px solid #d4dce8; border-radius:8px; background:#fff; font:inherit; }
-        @media (max-width: 720px) { .shell { grid-template-columns: 1fr; } aside { padding: 18px; } .brand { margin: 0; } .nav-label, .nav-link { display: none; } header { padding: 14px 20px; } .content { padding: 24px 20px; } }
+        .film-title-link { color:#1c3f9a; font-weight:750; text-decoration:none; }
+        .film-title-link:hover { text-decoration:underline; }
+        .film-open-link { display:block; margin-top:5px; color:#64718a; font-size:12px; text-decoration:none; }
+        .detail-panel { max-width:none; }
+        .film-overview { display:grid; grid-template-columns:minmax(180px, 280px) minmax(0, 1fr); gap:26px; align-items:start; }
+        .film-poster { display:block; width:100%; max-height:420px; object-fit:cover; border-radius:12px; background:#edf0f5; }
+        .film-poster-placeholder { display:grid; min-height:260px; place-items:center; padding:20px; border-radius:12px; color:#64718a; background:#edf0f5; text-align:center; }
+        .film-facts { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:14px; margin:0; }
+        .film-facts div { padding:14px; border:1px solid #edf0f5; border-radius:10px; background:#fafbfd; }
+        .film-facts dt { margin-bottom:6px; color:#64718a; font-size:12px; font-weight:700; text-transform:uppercase; }
+        .film-facts dd { margin:0; overflow-wrap:anywhere; }
+        .detail-section { margin-top:28px; }
+        .detail-section h2 { margin:0 0 12px; font-size:19px; }
+        .detail-links, .genre-list { display:flex; flex-wrap:wrap; gap:9px; margin-top:18px; }
+        .genre-chip { padding:7px 10px; border-radius:999px; color:#33425c; background:#edf2ff; font-size:13px; }
+        .status-badge { display:inline-block; padding:5px 8px; border-radius:999px; color:#176b42; background:#e9f8ef; font-size:12px; white-space:nowrap; }
+        .status-badge.pending { color:#8a5a00; background:#fff4d6; }
+        .status-badge.deleted { color:#8b3038; background:#fdebed; }
+        .rating-stars { color:#c27a00; letter-spacing:.08em; white-space:nowrap; }
+        @media (max-width: 720px) { .shell { grid-template-columns: 1fr; } aside { padding: 18px; } .brand { margin: 0; } .nav-label, .nav-link { display: none; } header { padding: 14px 20px; } .content { padding: 24px 20px; } .film-overview { grid-template-columns:1fr; } .film-poster { max-width:280px; } .film-facts { grid-template-columns:1fr; } }
     </style>
 </head>
 <body>

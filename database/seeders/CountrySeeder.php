@@ -9,7 +9,16 @@ class CountrySeeder extends Seeder
 {
     public function run(): void
     {
-        foreach (['Кыргызстан', 'Казахстан', 'Узбекистан', 'Таджикистан', 'Россия'] as $name) {
+        foreach ([
+            'Кыргызстан',
+            'Казахстан',
+            'Узбекистан',
+            'Таджикистан',
+            'Россия',
+            'США',
+            'Южная Корея',
+            'Новая Зеландия',
+        ] as $name) {
             Country::firstOrCreate(['name' => $name]);
         }
     }

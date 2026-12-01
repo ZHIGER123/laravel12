@@ -40,6 +40,30 @@ class FilmController extends Controller
         ]);
     }
 
+    public function show(Film $film): View
+    {
+        $film->load([
+            'country',
+            'categories',
+            'reviews' => fn ($query) => $query
+                ->withTrashed()
+                ->with(['user' => fn ($userQuery) => $userQuery->withTrashed()])
+                ->orderByDesc('created_at'),
+            'ratings' => fn ($query) => $query
+                ->with(['user' => fn ($userQuery) => $userQuery->withTrashed()])
+                ->orderByDesc('created_at'),
+        ]);
+
+        $activeReviews = $film->reviews->whereNull('deleted_at');
+
+        return view('admin.films.show', [
+            'film' => $film,
+            'ratingAverage' => $film->ratings->avg('ball'),
+            'reviewCount' => $activeReviews->count(),
+            'approvedReviewCount' => $activeReviews->where('is_approved', true)->count(),
+        ]);
+    }
+
     public function create(): View
     {
         return view('admin.films.form', [

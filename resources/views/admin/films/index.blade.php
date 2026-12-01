@@ -34,7 +34,10 @@
             <tbody>
             @forelse ($films as $film)
                 <tr>
-                    <td>{{ $film->name }}</td>
+                    <td>
+                        <a class="film-title-link" href="{{ route('admin.films.show', $film) }}">{{ $film->name }}</a>
+                        <a class="film-open-link" href="{{ route('admin.films.show', $film) }}">Открыть карточку →</a>
+                    </td>
                     <td>{{ $film->country->name }}</td>
                     <td>{{ $film->year_of_issue }}</td>
                     <td>{{ $film->duration }} мин.</td>
@@ -51,6 +54,7 @@
                         <a class="button secondary small" href="{{ route('admin.films.ratings.index', $film) }}">Оценки</a>
                     </td>
                     <td class="actions">
+                        <a class="button small" href="{{ route('admin.films.show', $film) }}">Подробнее</a>
                         <a class="button secondary small" href="{{ route('admin.films.categories.index', $film) }}">Жанры</a>
                         <a class="button secondary small" href="{{ route('admin.films.edit', $film) }}">Изменить</a>
                         <form method="POST" action="{{ route('admin.films.destroy', $film) }}" onsubmit="return confirm('Удалить фильм?')">

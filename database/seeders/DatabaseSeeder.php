@@ -13,6 +13,7 @@ class DatabaseSeeder extends Seeder
             CountrySeeder::class,
             CategorySeeder::class,
             AdminSeeder::class,
+            DemoContentSeeder::class,
         ]);
     }
 }
