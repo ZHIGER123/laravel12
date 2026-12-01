@@ -7,6 +7,6 @@
     <p class="muted">Панель администратора: вы вошли как {{ auth('admin')->user()->email }}.</p>
     <section class="panel">
         <strong>Добро пожаловать!</strong>
-        <span class="muted">Вход администратора настроен. Здесь можно разместить управление фильмами, категориями и отзывами.</span>
+        <span class="muted">Выберите раздел в меню, чтобы управлять странами и жанрами.</span>
     </section>
 @endsection

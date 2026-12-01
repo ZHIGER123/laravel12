@@ -24,6 +24,33 @@
         .muted { color: #63718a; }
         .panel { max-width: 780px; margin-top: 26px; padding: 24px; border: 1px solid #e5eaf1; border-radius: 15px; background: #fff; box-shadow: 0 8px 26px #23355208; }
         .panel strong { display: block; margin-bottom: 7px; }
+        .page-heading { display:flex; align-items:center; justify-content:space-between; gap:18px; margin-bottom:20px; }
+        .page-heading h1 { margin-bottom:4px; }
+        .button { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:38px; padding:9px 13px; border:0; border-radius:9px; color:#fff; background:#315fe8; font:inherit; font-weight:650; text-decoration:none; cursor:pointer; }
+        .button:hover { background:#244ecb; }
+        .button.secondary { color:#33425c; border:1px solid #d7deea; background:#fff; }
+        .button.danger { background:#c43c49; }
+        .button.small { min-height:32px; padding:6px 9px; font-size:13px; }
+        .panel.table-wrap { max-width:none; padding:0; overflow:hidden; }
+        table { width:100%; border-collapse:collapse; background:#fff; }
+        th, td { padding:13px 16px; border-bottom:1px solid #edf0f5; text-align:left; vertical-align:middle; }
+        th { color:#64718a; background:#fafbfd; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; }
+        td.actions { display:flex; align-items:center; gap:8px; }
+        td.actions form { margin:0; }
+        .empty { padding:26px 16px; color:#78849a; text-align:center; }
+        .pagination { padding:14px 16px; }
+        .form-panel { max-width:700px; }
+        .form-panel label { display:block; margin:18px 0 7px; font-size:14px; font-weight:650; }
+        .form-panel input, .form-panel select, .form-panel textarea { width:100%; min-height:42px; padding:9px 11px; border:1px solid #d4dce8; border-radius:9px; background:#fff; font:inherit; }
+        .form-panel textarea { min-height:96px; }
+        .form-actions { display:flex; gap:9px; margin-top:23px; }
+        .notice { max-width:1000px; margin:14px 0; padding:12px 15px; border-radius:9px; }
+        .notice.success { color:#176b42; background:#e9f8ef; }
+        .notice.error, .field-error { color:#b42318; }
+        .field-error { margin-top:6px; font-size:13px; }
+        .filters { display:flex; flex-wrap:wrap; align-items:end; gap:12px; margin-bottom:18px; }
+        .filters label { display:grid; gap:5px; color:#536179; font-size:13px; }
+        .filters input, .filters select { min-height:38px; padding:8px 10px; border:1px solid #d4dce8; border-radius:8px; background:#fff; font:inherit; }
         @media (max-width: 720px) { .shell { grid-template-columns: 1fr; } aside { padding: 18px; } .brand { margin: 0; } .nav-label, .nav-link { display: none; } header { padding: 14px 20px; } .content { padding: 24px 20px; } }
     </style>
 </head>
@@ -33,6 +60,8 @@
             <div class="brand"><span class="mark">K</span><span>KinoTower Admin</span></div>
             <div class="nav-label">Рабочее пространство</div>
             <a class="nav-link" href="{{ route('admin.dashboard') }}">Обзор</a>
+            <a class="nav-link" href="{{ route('admin.countries.index') }}">Страны</a>
+            <a class="nav-link" href="{{ route('admin.categories.index') }}">Жанры</a>
         </aside>
         <section class="main">
             <header>
