@@ -38,3 +38,13 @@ Migrations are the source of truth for table structure. The phpMyAdmin SQL file 
 ```bash
 php artisan test
 ```
+
+## REST API v1
+
+Public endpoints are available below `/api/v1` for films, categories, countries, genders, and approved film reviews. Authentication uses Laravel Sanctum bearer tokens returned by `/auth/signup` and `/auth/signin`; pass them as `Authorization: Bearer <token>` to the protected endpoints. The full request/response contract is implemented in `routes/api.php` and the versioned API controllers.
+
+Run API feature tests with:
+
+```bash
+php artisan test --testsuite=Feature
+```
